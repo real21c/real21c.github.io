@@ -293,7 +293,7 @@ a.icon-linkedin{
 							<div class="timeline-content" style="font-size:1.5rem;">
 								<h4 class="timeline-title">Software Engineer (Full-Stack)</h4>
 								<p>- XR 기반 3D 공간 디지털화 및 커스텀 뷰어 서비스 개발</p>
-								<p>- 교육기관용 디지털 사이니지 콘텐츠 재생 엔진 및 관리 플랫폼 개발</p>
+								<p><a href="https://github.com/real21c/digital-signage-player-desktop" target="_blank">- 교육기관용 디지털 사이니지 콘텐츠 재생 엔진 및 관리 플랫폼 개발</a></p>
 								<p>- 온라인 증명서 발급 솔루션 개발</p>
 								<p>- 교육기관 학사 운영 관리 웹서비스 개발</p>
 							</div>
