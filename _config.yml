@@ -35,7 +35,22 @@ anchorjs: true                          # if you want to customize anchor. check
 # from PR#40, to support local preview for Jekyll 3.0
 # make sure you have this gem installed
 # `$ gem install jekyll-paginate`
-plugins: [jekyll-paginate]
+plugins: [jekyll-paginate, jekyll-seo-tag, jekyll-sitemap]
+
+# jekyll-seo-tag settings
+logo: /img/avatar-real21c.jpg
+social:
+  name: Dongmin Kim
+  links:
+    - https://github.com/real21c
+    - https://www.linkedin.com/in/real21c
+
+# 모든 페이지에 기본 og:image 부여 (글별로 front matter의 image로 덮어쓰기 가능)
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /img/avatar-real21c.jpg
 
 
 # Markdown settings
