@@ -51,10 +51,12 @@ tags: [개발일지]
 - 비회원 결과물은 공개 갤러리에 30일간 표시되니, 개인 사진은 가입(이메일 인증코드만으로 가입 끝)하고 쓰는 걸 추천한다. 가입하면 결과물이 비공개로 보관된다.
 - 유료 결제는 없다. 용량이 부족하면 문의 페이지로 알려달라. 늘려드린다.
 
-## 5. 아이폰 앱
+## 5. 아이폰·안드로이드 앱
 
-- 아이폰·아이패드용 앱도 나왔다. [App Store에서 다운로드](https://apps.apple.com/app/glotcut/id6816987734)
+- 아이폰·아이패드 [App Store에서 다운로드](https://apps.apple.com/app/glotcut/id6816987734)
+- 안드로이드 앱 [Google Play에서 다운로드](https://play.google.com/store/apps/details?id=com.now100k.glotcut)
 - 변환 엔진이 앱 안에 들어 있어서, 처음 쓸 때 엔진을 내려받는 기다림 없이 설치하자마자 바로 쓸 수 있다.
+- 앱 출시 이야기: [아이폰](/glotcut-iphone-app/) · [안드로이드](/glotcut-android-app/)
 
 ## 6. 앞으로
 
