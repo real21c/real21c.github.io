@@ -15,11 +15,11 @@ description: "「PROGRAMMING, TRAIL RUNNING」"
         </h3>
         {% endif %}
         <div class="post-content-preview">
-            {% if post.lang == 'en' %}
+            {% unless post.locked %}{% if post.lang == 'en' %}
                 {{ post.content | strip_html | truncate:300 }}
             {% else %}
                 {{ post.content | strip_html | truncate:200 }}
-            {% endif %}
+            {% endif %}{% endunless %}
         </div>
     </a>
     <p class="post-meta" style="margin:0 0;">
