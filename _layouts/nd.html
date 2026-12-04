@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="keywords" content="{{ site.keyword }}">
+{% seo %}
+{% if page.locked or layout.locked %}<meta name="robots" content="noindex, nofollow">{% endif %}
+<script>(function(){try{var t=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Noto+Sans+KR:wght@400..800&display=swap">
+<link rel="stylesheet" href="{{ '/css/nd.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+<link rel="manifest" href="{{ '/pwa/manifest.json' | relative_url }}">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5063679303194237" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <a class="logo" href="{{ '/' | relative_url }}">Dongmin Kim</a>
+    <nav class="menu">
+      <a href="{{ '/' | relative_url }}"{% unless page.url == '/profile/' %} class="on"{% endunless %}>전체글</a>
+      <span class="sep">|</span>
+      <a href="{{ '/profile/' | relative_url }}"{% if page.url == '/profile/' %} class="on"{% endif %}>프로필</a>
+    </nav>
+    <button class="toggle sbtn" id="sbtn" aria-label="검색 (단축키 /)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="toggle" id="tg" aria-label="테마 전환"><svg id="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></svg></button>
+  </div>
+  <div class="sbar" id="sbar" hidden><div class="sin">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="sq" type="search" placeholder="제목, 태그, 본문에서 찾기" autocomplete="off" aria-label="검색어">
+    <button id="sx" aria-label="검색 닫기">×</button>
+  </div></div>
+</header>
+
+{{ content }}
+
+<div class="adwrap">
+<ins class="kakao_ad_area" style="display:none;" data-ad-unit="DAN-EPjPDJcTyM5MleaH" data-ad-width="300" data-ad-height="250"></ins>
+<script type="text/javascript" src="//t1.daumcdn.net/kas/static/ba.min.js" async></script>
+</div>
+
+<footer class="foot"><div class="in">© {{ site.time | date: '%Y' }} Dongmin Kim · now100k studio · <a href="https://github.com/real21c">GitHub</a> · <a href="https://www.linkedin.com/in/real21c">LinkedIn</a></div></footer>
+
+<script>
+(function(){
+  var root=document.documentElement, ic=document.getElementById('ic');
+  var sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+  var moon='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+  function paint(){ ic.innerHTML = root.getAttribute('data-theme')==='dark' ? moon : sun; }
+  paint();
+  document.getElementById('tg').onclick=function(){
+    var t = root.getAttribute('data-theme')==='dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', t); try{ localStorage.setItem('theme', t); }catch(e){}
+    paint();
+  };
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('sbtn'), bar=document.getElementById('sbar'), inp=document.getElementById('sq'),
+      main=document.querySelector('main'), box=null, data=null, timer;
+  if(main){ box=document.createElement('div'); box.id='sres'; box.hidden=true; main.appendChild(box); }
+  var LOCK='<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>';
+  function load(){ return data ? Promise.resolve(data) : fetch('{{ "/search.json" | relative_url }}').then(function(r){return r.json()}).then(function(d){ data=d; return d; }); }
+  function open(){ bar.hidden=false; inp.focus(); load(); }
+  function close(){ bar.hidden=true; inp.value=''; render(''); }
+  btn.onclick=function(){ bar.hidden ? open() : close(); };
+  document.getElementById('sx').onclick=close;
+  document.addEventListener('keydown', function(e){
+    var tag=(document.activeElement||{}).tagName;
+    if(e.key==='/' && tag!=='INPUT' && tag!=='TEXTAREA'){ e.preventDefault(); open(); }
+    else if(e.key==='Escape' && !bar.hidden){ close(); }
+  });
+  inp.oninput=function(){ clearTimeout(timer); timer=setTimeout(function(){ load().then(function(){ render(inp.value.trim()); }); }, 120); };
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function rx(terms){ return new RegExp('(' + terms.map(function(t){ return t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }).join('|') + ')', 'gi'); }
+  function mark(s, terms){ return s.split(rx(terms)).map(function(part, i){ return i % 2 ? '<mark>' + esc(part) + '</mark>' : esc(part); }).join(''); }
+  function snippet(b, terms){
+    var low=b.toLowerCase(), at=-1;
+    terms.forEach(function(t){ var i=low.indexOf(t); if(i>=0 && (at<0 || i<at)) at=i; });
+    if(at<0) return b.slice(0,140);
+    var st=Math.max(0, at-40);
+    return (st>0 ? '…' : '') + b.slice(st, st+140);
+  }
+  function card(p, terms){
+    var topic='<span class="topic">'+esc(p.c)+'</span>', thumb, ex='';
+    if(p.l){ thumb='<div class="thumb lockbox">'+topic+LOCK+'</div>'; }
+    else {
+      var layer = p.i ? '<div class="ph" style="background-image:url(\'' + esc(p.i) + '\')"></div>' : '';
+      thumb='<div class="thumb '+p.k+'">'+layer+topic+'</div>';
+      ex='<p class="excerpt">'+mark(snippet(p.b, terms), terms)+'</p>';
+    }
+    return '<a class="post" href="'+esc(p.u)+'">'+thumb+'<div class="body"><div><h2>'+mark(p.t, terms)+'</h2>'+ex+'</div><div class="meta">'+p.d+'</div></div></a>';
+  }
+  function render(q){
+    if(!box) return;
+    if(!q){ box.hidden=true; box.innerHTML=''; main.classList.remove('searching'); return; }
+    var terms=q.toLowerCase().split(/\s+/).filter(Boolean), hits=[];
+    data.forEach(function(p){
+      var t=p.t.toLowerCase(), g=p.g.toLowerCase(), b=p.b.toLowerCase(), score=0;
+      for(var i=0;i<terms.length;i++){
+        var w=terms[i], s=(t.indexOf(w)>=0?3:0)+(g.indexOf(w)>=0?2:0)+(b.indexOf(w)>=0?1:0);
+        if(!s) return;
+        score+=s;
+      }
+      hits.push({p:p, s:score});
+    });
+    hits.sort(function(a,b){ return b.s-a.s || (a.p.d<b.p.d ? 1 : -1); });
+    main.classList.add('searching'); box.hidden=false;
+    box.innerHTML='<div class="sres-h">‘<b>'+esc(q)+'</b>’ 검색 결과 '+hits.length+'개</div>' +
+      (hits.length ? '<div class="feed">'+hits.map(function(h){ return card(h.p, terms); }).join('')+'</div>'
+                   : '<div class="sres-empty">찾는 글이 없어요. 다른 낱말로 찾아보세요.</div>');
+    window.scrollTo(0,0);
+  }
+  var q0=new URLSearchParams(location.search).get('q');
+  if(q0){ open(); inp.value=q0; load().then(function(){ render(q0.trim()); }); }
+})();
+</script>
+{% if site.ga_track_id %}
+<script>
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+ga('create','{{ site.ga_track_id }}','{{ site.ga_domain }}');ga('send','pageview');
+</script>
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% include nd-meta.html post=include.post %}<a class="post" href="{{ p.url | relative_url }}">
+  {% if p.locked %}<div class="thumb lockbox"><span class="topic">{{ cl }}</span><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+  {% else %}<div class="thumb {{ ck }}">{% if th %}<div class="ph" style="background-image:url('{{ th }}')"></div>{% endif %}<span class="topic">{{ cl }}</span></div>{% endif %}
+  <div class="body">
+    <div>
+      <h2>{% if p.locked %}<svg viewBox="0 0 24 24" width="0.8em" height="0.8em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:6px"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>{% endif %}{{ p.title }}</h2>
+      {% unless p.locked %}<p class="excerpt">{{ p.content | strip_html | strip_newlines | truncate: 200 }}</p>{% endunless %}
+    </div>
+    <div class="meta">{{ p.date | date: "%Y-%m-%d" }}</div>
+  </div>
+</a>

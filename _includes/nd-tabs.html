@@ -1,0 +1,6 @@
+<div class="tabs">
+  <a class="tab{% if include.on == 'all' %} on{% endif %}" href="{{ '/' | relative_url }}">전체</a>
+  <a class="tab{% if include.on == 'dev' %} on{% endif %}" href="{{ '/dev/' | relative_url }}">{% include nd-icons.html k="dev" %}개발</a>
+  <a class="tab{% if include.on == 'life' %} on{% endif %}" href="{{ '/day/' | relative_url }}">{% include nd-icons.html k="life" %}일상</a>
+  <a class="tab{% if include.on == 'trail' %} on{% endif %}" href="{{ '/trail/' | relative_url }}">{% include nd-icons.html k="trail" %}트레일러닝</a>
+</div>

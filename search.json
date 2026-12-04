@@ -1,14 +1,4 @@
 ---
 layout: null
 ---
-[
-  {% for post in site.posts %}
-    {
-      "title"    : "{{ post.title | escape }}",
-      "subtitle" : "{{ post.subtitle | escape }}",
-      "tags"     : "{{ post.tags | join: ', ' }}",
-      "url"      : "{{ site.baseurl }}{{ post.url }}",
-      "date"     : "{{ post.date }}"
-    } {% unless forloop.last %},{% endunless %}
-  {% endfor %}
-]
+[{% for post in site.posts %}{% include nd-meta.html post=post %}{"t":{{ post.title | jsonify }},"u":{{ post.url | relative_url | jsonify }},"d":{{ post.date | date: "%Y-%m-%d" | jsonify }},"c":{{ cl | jsonify }},"k":{{ ck | jsonify }},"g":{{ post.tags | join: " " | jsonify }},"i":{% if post.locked %}""{% else %}{{ th | default: "" | jsonify }}{% endif %},"b":{% if post.locked %}""{% else %}{{ post.content | strip_html | normalize_whitespace | jsonify }}{% endif %},"l":{% if post.locked %}true{% else %}false{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]

@@ -1,0 +1,18 @@
+---
+layout: nd
+---
+{% comment %} 태그 하나의 글을 모두 보여 주는 목록 (카테고리 페이지) {% endcomment %}
+{% if page.tag %}{% assign list = site.tags[page.tag] %}{% else %}{% assign list = site.posts %}{% endif %}
+<div class="wrap home">
+  <main>
+    <section class="intro">
+      <h1>{{ page.heading | default: page.title }}</h1>
+      <p>글 {{ list | size }}개</p>
+    </section>
+    {% include nd-tabs.html on=page.cat %}
+    <div class="feed">
+      {% for post in list %}{% include nd-card.html post=post %}{% endfor %}
+    </div>
+  </main>
+  {% include nd-side.html %}
+</div>

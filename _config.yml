@@ -1,6 +1,6 @@
 # Site settings
-title: Dongmin Log
-SEOTitle: Dongmin Kim
+title: Dongmin Kim (now100k studio)
+SEOTitle: Dongmin Kim (now100k studio)
 header-img: img/bg-home.jpg
 author: real21c
 email: real21c@gmail.com
@@ -11,6 +11,7 @@ baseurl: ""                             # for example, '/blog' if your blog host
 
 # Publish posts or collection documents with a future date.
 future: true
+timezone: Asia/Seoul
 
 
 # SNS settings

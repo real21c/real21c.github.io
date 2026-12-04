@@ -1,94 +1,54 @@
 ---
-layout: default
+layout: nd
+locked: true
 ---
-
-{% include intro-header.html type='post' %}
-
-<article>
-    <div class="container">
-        <div class="row">
-            <div class="
-                col-lg-8 col-lg-offset-2
-                col-md-10 col-md-offset-1
-                post-container">
-
-                <section class="lock-gate" id="gate">
-                    <div class="lock-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
-                        </svg>
-                    </div>
-                    <h3>비밀글입니다</h3>
-                    <p>비밀번호를 입력하면 볼 수 있어요.</p>
-                    <form id="lock-form" autocomplete="off">
-                        <input id="lock-pw" type="password" placeholder="비밀번호" aria-label="비밀번호" />
-                        <button type="submit">열기</button>
-                    </form>
-                    <div class="lock-msg" id="lock-msg"></div>
-                </section>
-
-                <div class="lock-body" id="lock-body">
-                    {{ content }}
-                </div>
-
-                <hr style="visibility: hidden;">
-                <ul class="pager">
-                    {% if page.previous.url %}
-                    <li class="previous">
-                        <a href="{{ page.previous.url | prepend: site.baseurl | replace: '//', '/' }}" title="{{page.previous.title}}">
-                        Previous<br>
-                        <span>{{page.previous.title}}</span>
-                        </a>
-                    </li>
-                    {% endif %}
-                    {% if page.next.url %}
-                    <li class="next">
-                        <a href="{{ page.next.url | prepend: site.baseurl | replace: '//', '/' }}" title="{{page.next.title}}">
-                        Next<br>
-                        <span>{{page.next.title}}</span>
-                        </a>
-                    </li>
-                    {% endif %}
-                </ul>
-            </div>
-        </div>
+{% include nd-meta.html post=page %}
+<div class="wrap">
+  <main>
+    <a class="back" href="{{ '/' | relative_url }}">← 목록으로</a>
+    <div class="head" style="border-bottom:1px solid var(--line)">
+      <span class="ptopic">{{ cl }}</span>
+      <h1><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>{{ page.title }}</h1>
+      <div class="meta">{{ page.date | date: "%Y-%m-%d" }}</div>
     </div>
-</article>
 
-<style>
-    .lock-gate{max-width:380px; margin:20px auto 50px; text-align:center}
-    .lock-gate .lock-icon{width:60px; height:60px; margin:0 auto 18px; border-radius:16px; border:1px solid #e3e5e8; background:#f6f7f9; display:flex; align-items:center; justify-content:center; color:#404040}
-    .lock-gate .lock-icon svg{width:26px; height:26px}
-    .lock-gate h3{margin:0 0 6px}
-    .lock-gate p{margin:0 0 22px; color:#808080; font-size:16px}
-    .lock-gate form{display:flex; gap:8px}
-    .lock-gate input{flex:1; min-width:0; height:44px; padding:0 14px; font-size:16px; border:1px solid #dcdfe3; border-radius:10px; outline:none}
-    .lock-gate input:focus{border-color:#0085a1}
-    .lock-gate button{height:44px; padding:0 18px; border:none; border-radius:10px; background:#0085a1; color:#fff; font-size:15px; font-weight:600; cursor:pointer}
-    .lock-gate button:hover{background:#00657b}
-    .lock-msg{min-height:20px; margin-top:10px; font-size:14px; color:#c2410c}
-    .lock-body{display:none}
-    .lock-shake{animation:lock-sh .35s}
-    @keyframes lock-sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-</style>
+    <section class="gate" id="gate">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+      <h2>비밀글입니다</h2>
+      <p>비밀번호를 입력하면 볼 수 있어요.</p>
+      <form id="lock-form" autocomplete="off">
+        <input id="lock-pw" type="password" placeholder="비밀번호" aria-label="비밀번호" />
+        <button type="submit">열기</button>
+      </form>
+      <div class="msg" id="lock-msg"></div>
+    </section>
+
+    <article class="art lockbody" id="lock-body" style="padding:26px 0 20px">
+      {{ content }}
+    </article>
+
+    <nav class="nextprev">
+      {% if page.previous.url %}<a href="{{ page.previous.url | relative_url }}"><small>← 이전 글</small><span>{{ page.previous.title }}</span></a>{% endif %}
+      {% if page.next.url %}<a class="r" href="{{ page.next.url | relative_url }}"><small>다음 글 →</small><span>{{ page.next.title }}</span></a>{% endif %}
+    </nav>
+  </main>
+</div>
 
 <script>
-    (function(){
-        var PASSWORD = "{{ page.password | default: '0000' }}";
-        var form = document.getElementById('lock-form');
-        var pw = document.getElementById('lock-pw');
-        var msg = document.getElementById('lock-msg');
-        var gate = document.getElementById('gate');
-        form.addEventListener('submit', function(e){
-            e.preventDefault();
-            if(pw.value === PASSWORD){
-                gate.style.display = 'none';
-                document.getElementById('lock-body').style.display = 'block';
-            } else {
-                msg.textContent = '비밀번호가 맞지 않아요.';
-                gate.classList.remove('lock-shake'); void gate.offsetWidth; gate.classList.add('lock-shake');
-                pw.select();
-            }
-        });
-    })();
+(function(){
+  var PASSWORD = "{{ page.password | default: '0000' }}";
+  var form = document.getElementById('lock-form'), pw = document.getElementById('lock-pw'),
+      msg = document.getElementById('lock-msg'), gate = document.getElementById('gate');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(pw.value === PASSWORD){
+      gate.style.display = 'none';
+      document.getElementById('lock-body').classList.add('open');
+    } else {
+      msg.textContent = '비밀번호가 맞지 않아요.';
+      gate.classList.remove('shake'); void gate.offsetWidth; gate.classList.add('shake');
+      pw.select();
+    }
+  });
+})();
 </script>
