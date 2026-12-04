@@ -1,102 +1,94 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="robots" content="noindex, nofollow" />
-<title>{{ page.title }}</title>
-<style>
-  :root{
-    --ink:#0e1014; --card:#16191f; --line:#2a2f39;
-    --fg:#e8e6e1; --muted:#8b8f98; --accent:#c9a96a; --accent-ink:#1a1611;
-    --err:#d96a6a;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;height:100%}
-  body{
-    background:var(--ink); color:var(--fg);
-    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
-    display:flex; align-items:center; justify-content:center; min-height:100%;
-    padding:24px;
-  }
-  .wrap{width:100%; max-width:380px; text-align:center}
-  .lock{
-    width:60px; height:60px; margin:0 auto 22px; border-radius:50%;
-    border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
-    color:var(--accent);
-  }
-  .lock svg{width:26px; height:26px}
-  h1{
-    font-family:"Nanum Myeongjo","Noto Serif KR",serif;
-    font-weight:400; font-size:22px; line-height:1.5; margin:0 0 8px; letter-spacing:-.2px;
-  }
-  .sub{color:var(--muted); font-size:13.5px; margin:0 0 28px}
-  form{display:flex; flex-direction:column; gap:12px}
-  .field{position:relative}
-  input[type=password]{
-    width:100%; height:48px; padding:0 46px 0 16px; font-size:15px;
-    color:var(--fg); background:var(--card); border:1px solid var(--line);
-    border-radius:12px; outline:none; transition:border-color .15s, box-shadow .15s;
-  }
-  input[type=password]::placeholder{color:#6b7078}
-  input[type=password]:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(201,169,106,.15)}
-  .enter{
-    position:absolute; right:7px; top:7px; width:34px; height:34px; border:none;
-    border-radius:9px; background:var(--accent); color:var(--accent-ink);
-    display:flex; align-items:center; justify-content:center; cursor:pointer;
-  }
-  .enter svg{width:18px; height:18px}
-  .msg{min-height:18px; font-size:13px; color:var(--err); margin-top:2px}
-  .foot{margin-top:30px; color:#595e66; font-size:12px}
-  .foot a{color:#7f848c; text-decoration:none}
-  .shake{animation:sh .4s}
-  @keyframes sh{10%,90%{transform:translateX(-2px)}30%,70%{transform:translateX(5px)}50%{transform:translateX(-7px)}}
-  .reveal{display:none; margin-top:14px; color:var(--fg); font-size:15px; line-height:1.8; text-align:left}
-</style>
-</head>
-<body>
-  <main class="wrap">
-    <div class="lock" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
-      </svg>
+---
+layout: default
+---
+
+{% include intro-header.html type='post' %}
+
+<article>
+    <div class="container">
+        <div class="row">
+            <div class="
+                col-lg-8 col-lg-offset-2
+                col-md-10 col-md-offset-1
+                post-container">
+
+                <section class="lock-gate" id="gate">
+                    <div class="lock-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                        </svg>
+                    </div>
+                    <h3>비밀글입니다</h3>
+                    <p>비밀번호를 입력하면 볼 수 있어요.</p>
+                    <form id="lock-form" autocomplete="off">
+                        <input id="lock-pw" type="password" placeholder="비밀번호" aria-label="비밀번호" />
+                        <button type="submit">열기</button>
+                    </form>
+                    <div class="lock-msg" id="lock-msg"></div>
+                </section>
+
+                <div class="lock-body" id="lock-body">
+                    {{ content }}
+                </div>
+
+                <hr style="visibility: hidden;">
+                <ul class="pager">
+                    {% if page.previous.url %}
+                    <li class="previous">
+                        <a href="{{ page.previous.url | prepend: site.baseurl | replace: '//', '/' }}" title="{{page.previous.title}}">
+                        Previous<br>
+                        <span>{{page.previous.title}}</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                    {% if page.next.url %}
+                    <li class="next">
+                        <a href="{{ page.next.url | prepend: site.baseurl | replace: '//', '/' }}" title="{{page.next.title}}">
+                        Next<br>
+                        <span>{{page.next.title}}</span>
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
     </div>
-    <h1>{{ page.title }}</h1>
-    <p class="sub">비밀글입니다. 비밀번호를 입력하세요.</p>
+</article>
 
-    <form id="f" autocomplete="off">
-      <div class="field">
-        <input id="pw" type="password" placeholder="비밀번호" aria-label="비밀번호" />
-        <button class="enter" type="submit" aria-label="들어가기">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </div>
-      <div class="msg" id="msg"></div>
-    </form>
+<style>
+    .lock-gate{max-width:380px; margin:20px auto 50px; text-align:center}
+    .lock-gate .lock-icon{width:60px; height:60px; margin:0 auto 18px; border-radius:16px; border:1px solid #e3e5e8; background:#f6f7f9; display:flex; align-items:center; justify-content:center; color:#404040}
+    .lock-gate .lock-icon svg{width:26px; height:26px}
+    .lock-gate h3{margin:0 0 6px}
+    .lock-gate p{margin:0 0 22px; color:#808080; font-size:16px}
+    .lock-gate form{display:flex; gap:8px}
+    .lock-gate input{flex:1; min-width:0; height:44px; padding:0 14px; font-size:16px; border:1px solid #dcdfe3; border-radius:10px; outline:none}
+    .lock-gate input:focus{border-color:#0085a1}
+    .lock-gate button{height:44px; padding:0 18px; border:none; border-radius:10px; background:#0085a1; color:#fff; font-size:15px; font-weight:600; cursor:pointer}
+    .lock-gate button:hover{background:#00657b}
+    .lock-msg{min-height:20px; margin-top:10px; font-size:14px; color:#c2410c}
+    .lock-body{display:none}
+    .lock-shake{animation:lock-sh .35s}
+    @keyframes lock-sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+</style>
 
-    <div class="reveal" id="reveal">{{ content }}</div>
-
-    <p class="foot"><a href="{{ '/' | relative_url }}">← Dongmin Log</a></p>
-  </main>
-
-  <script>
-    var PASSWORD = "{{ page.password | default: '0000' }}";
-    var f = document.getElementById('f');
-    var pw = document.getElementById('pw');
-    var msg = document.getElementById('msg');
-    var wrap = document.querySelector('.wrap');
-    f.addEventListener('submit', function(e){
-      e.preventDefault();
-      if(pw.value === PASSWORD){
-        msg.textContent = "";
-        f.style.display = "none";
-        document.getElementById('reveal').style.display = "block";
-      } else {
-        msg.textContent = "비밀번호가 맞지 않습니다.";
-        wrap.classList.remove('shake'); void wrap.offsetWidth; wrap.classList.add('shake');
-        pw.select();
-      }
-    });
-  </script>
-</body>
-</html>
+<script>
+    (function(){
+        var PASSWORD = "{{ page.password | default: '0000' }}";
+        var form = document.getElementById('lock-form');
+        var pw = document.getElementById('lock-pw');
+        var msg = document.getElementById('lock-msg');
+        var gate = document.getElementById('gate');
+        form.addEventListener('submit', function(e){
+            e.preventDefault();
+            if(pw.value === PASSWORD){
+                gate.style.display = 'none';
+                document.getElementById('lock-body').style.display = 'block';
+            } else {
+                msg.textContent = '비밀번호가 맞지 않아요.';
+                gate.classList.remove('lock-shake'); void gate.offsetWidth; gate.classList.add('lock-shake');
+                pw.select();
+            }
+        });
+    })();
+</script>
