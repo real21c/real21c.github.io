@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<title>{{ page.title }}</title>
+<style>
+  :root{
+    --ink:#0e1014; --card:#16191f; --line:#2a2f39;
+    --fg:#e8e6e1; --muted:#8b8f98; --accent:#c9a96a; --accent-ink:#1a1611;
+    --err:#d96a6a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:var(--ink); color:var(--fg);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    display:flex; align-items:center; justify-content:center; min-height:100%;
+    padding:24px;
+  }
+  .wrap{width:100%; max-width:380px; text-align:center}
+  .lock{
+    width:60px; height:60px; margin:0 auto 22px; border-radius:50%;
+    border:1px solid var(--line); display:flex; align-items:center; justify-content:center;
+    color:var(--accent);
+  }
+  .lock svg{width:26px; height:26px}
+  h1{
+    font-family:"Nanum Myeongjo","Noto Serif KR",serif;
+    font-weight:400; font-size:22px; line-height:1.5; margin:0 0 8px; letter-spacing:-.2px;
+  }
+  .sub{color:var(--muted); font-size:13.5px; margin:0 0 28px}
+  form{display:flex; flex-direction:column; gap:12px}
+  .field{position:relative}
+  input[type=password]{
+    width:100%; height:48px; padding:0 46px 0 16px; font-size:15px;
+    color:var(--fg); background:var(--card); border:1px solid var(--line);
+    border-radius:12px; outline:none; transition:border-color .15s, box-shadow .15s;
+  }
+  input[type=password]::placeholder{color:#6b7078}
+  input[type=password]:focus{border-color:var(--accent); box-shadow:0 0 0 3px rgba(201,169,106,.15)}
+  .enter{
+    position:absolute; right:7px; top:7px; width:34px; height:34px; border:none;
+    border-radius:9px; background:var(--accent); color:var(--accent-ink);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+  }
+  .enter svg{width:18px; height:18px}
+  .msg{min-height:18px; font-size:13px; color:var(--err); margin-top:2px}
+  .foot{margin-top:30px; color:#595e66; font-size:12px}
+  .foot a{color:#7f848c; text-decoration:none}
+  .shake{animation:sh .4s}
+  @keyframes sh{10%,90%{transform:translateX(-2px)}30%,70%{transform:translateX(5px)}50%{transform:translateX(-7px)}}
+  .reveal{display:none; margin-top:14px; color:var(--fg); font-size:15px; line-height:1.8; text-align:left}
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="lock" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+      </svg>
+    </div>
+    <h1>{{ page.title }}</h1>
+    <p class="sub">비밀글입니다. 비밀번호를 입력하세요.</p>
+
+    <form id="f" autocomplete="off">
+      <div class="field">
+        <input id="pw" type="password" placeholder="비밀번호" aria-label="비밀번호" />
+        <button class="enter" type="submit" aria-label="들어가기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </form>
+
+    <div class="reveal" id="reveal">{{ content }}</div>
+
+    <p class="foot"><a href="{{ '/' | relative_url }}">← Dongmin Log</a></p>
+  </main>
+
+  <script>
+    var PASSWORD = "{{ page.password | default: '0000' }}";
+    var f = document.getElementById('f');
+    var pw = document.getElementById('pw');
+    var msg = document.getElementById('msg');
+    var wrap = document.querySelector('.wrap');
+    f.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(pw.value === PASSWORD){
+        msg.textContent = "";
+        f.style.display = "none";
+        document.getElementById('reveal').style.display = "block";
+      } else {
+        msg.textContent = "비밀번호가 맞지 않습니다.";
+        wrap.classList.remove('shake'); void wrap.offsetWidth; wrap.classList.add('shake');
+        pw.select();
+      }
+    });
+  </script>
+</body>
+</html>
