@@ -7,7 +7,7 @@ description: "「PROGRAMMING, TRAIL RUNNING」"
 <div class="post-preview">
     <a href="{{ post.url | prepend: site.baseurl }}">
         <h2 class="post-title">
-            {{ post.title }}
+            {% if post.locked %}<svg viewBox="0 0 24 24" width="0.78em" height="0.78em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:7px;"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>{% endif %}{{ post.title }}
         </h2>
         {% if post.subtitle %}
         <h3 class="post-subtitle">
