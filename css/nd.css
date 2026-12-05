@@ -219,11 +219,15 @@ article.art .rouge-table .gutter{color:var(--muted); padding-right:14px; user-se
   .tabs{gap:6px}
   .tab{padding:7px 11px; gap:5px}
   .feed{padding-top:14px}
-  .post{flex-direction:column; gap:0; padding:0; margin-bottom:14px; border:1px solid #dfe2e7; border-radius:14px; overflow:hidden; background:#eff1f4}
+  .post{gap:12px; padding:10px; margin-bottom:10px; border:1px solid #dfe2e7; border-radius:14px; background:#eff1f4}
   [data-theme="dark"] .post{background:#21262e; border-color:#333944}
-  .thumb{flex:none; width:100%; height:180px; border-radius:0}
-  .thumb::after{display:none}
-  .body{padding:14px 16px 16px; gap:10px}
+  .thumb{flex:0 0 108px; height:80px; border-radius:9px}
+  .thumb.lockbox svg{width:24px; height:24px}
+  .topic{top:5px; left:5px; font-size:10.5px; padding:2px 7px}
+  .body{padding:2px 2px 1px 0; gap:6px}
+  .post h2{font-size:15.5px; margin:0; line-height:1.4; white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical}
+  .post .excerpt{display:none}
+  .meta{font-size:12.5px}
   .pager .far{display:none}
   .head h1{font-size:25px}
   article.art{font-size:17px}
