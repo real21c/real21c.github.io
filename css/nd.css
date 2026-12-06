@@ -85,7 +85,7 @@ mark{background:#fde68a; color:inherit; border-radius:3px; padding:0 1px}
 .links a{display:inline-flex; align-items:center; gap:6px; font-size:13.5px; color:var(--muted); text-decoration:none; border:1px solid var(--line); padding:4px 10px; border-radius:999px}
 .links svg{width:14px; height:14px; flex:none}
 .links a.gh svg{color:var(--fg)}
-.links a.run svg, .plinks a.run svg{color:var(--accent)}
+.links a.run img, .plinks a.run img{height:14px; width:auto; border-radius:3px; flex:none}
 .links a:hover{color:var(--fg)}
 .more{font-size:14.5px; color:var(--fg); text-decoration:none; font-weight:600}
 .box h3{font-size:14px; color:var(--muted); font-weight:600; margin:0 0 10px; letter-spacing:.2px}
