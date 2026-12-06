@@ -195,7 +195,7 @@ article.art .rouge-table .gutter{color:var(--muted); padding-right:14px; user-se
 .what{padding:0 0 26px 8px}
 .what h3{font-size:17.5px; margin:0; letter-spacing:-.2px; line-height:1.4}
 .what .co{color:var(--muted); font-size:15px; margin:2px 0 8px}
-.what ul{margin:6px 0 0; padding-left:18px; font-size:15.5px; line-height:1.75}
+.what ul{margin:6px 0 0; padding-left:18px; font-size:15.5px; line-height:1.75; word-break:keep-all}
 .what a{color:var(--accent)}
 
 /* 넓은 화면 */
@@ -208,7 +208,7 @@ article.art .rouge-table .gutter{color:var(--muted); padding-right:14px; user-se
   .wrap.postv{grid-template-columns:minmax(0,1fr) 240px; column-gap:56px}
   .wrap.postv > .side{display:block; padding-top:110px}
   .side .stick{position:sticky; top:84px}
-  .wrap.prof{grid-template-columns:320px minmax(0,1fr); column-gap:56px}
+  .wrap.prof{grid-template-columns:290px minmax(0,1fr); column-gap:44px}
   .wrap.prof .pcard{position:sticky; top:64px; align-self:start}
   .wrap.prof .timeline{padding-top:20px}
 }
