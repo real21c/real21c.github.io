@@ -1,7 +1,7 @@
 ---
 layout: nd
 ---
-{% comment %} 태그 하나의 글을 모두 보여 주는 목록 (카테고리 페이지) {% endcomment %}
+{% comment %} 태그 하나의 글을 모두 보여 주는 목록 (카테고리 페이지). 한 카테고리만 보이므로 썸네일 토픽 뱃지는 뺀다. {% endcomment %}
 {% if page.tag %}{% assign list = site.tags[page.tag] %}{% else %}{% assign list = site.posts %}{% endif %}
 <div class="wrap home">
   <main>
@@ -11,7 +11,7 @@ layout: nd
     </section>
     {% include nd-tabs.html on=page.cat %}
     <div class="feed">
-      {% for post in list %}{% include nd-card.html post=post %}{% endfor %}
+      {% for post in list %}{% if page.tag %}{% include nd-card.html post=post notopic=true %}{% else %}{% include nd-card.html post=post %}{% endif %}{% endfor %}
     </div>
   </main>
   {% include nd-side.html %}
