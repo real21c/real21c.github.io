@@ -1,0 +1,51 @@
+<!-- 프로필 "달린 기록" 섹션 (2026-12-07 뺌). 나중에 다시 쓸 때 profile.html의 만든 것 아래, nd.css에 아래 스타일을 넣으면 된다. -->
+    <div class="sec">달린 기록</div>
+    <div class="runstat">
+      <div><b>3<small>회</small></b><span>100km 이상 완주</span></div>
+      <div><b>11<small>회</small></b><span>트레일·울트라 완주</span></div>
+      <div><b>4<small>회</small></b><span>풀코스 마라톤 완주</span></div>
+    </div>
+    <h4 class="rh">트레일·울트라</h4>
+    <ul class="races">
+      <li><a href="{{ '/2022-seoul100k/' | relative_url }}"><span class="ry">2022</span><span class="rn">서울100K</span><span class="rd" class="big">110km</span></a></li>
+      <li><a href="{{ '/seoul-castle-road/' | relative_url }}"><span class="ry">2022</span><span class="rn">한양도성길</span><span class="rd">20km</span></a></li>
+      <li><a href="{{ '/2021-high1skyrunning/' | relative_url }}"><span class="ry">2021</span><span class="rn">하이원스카이러닝</span><span class="rd">42km</span></a></li>
+      <li><a href="{{ '/2019-tnf100-korea/' | relative_url }}"><span class="ry">2019</span><span class="rn">TNF100 KOREA</span><span class="rd" class="big">109.8km</span></a></li>
+      <li><a href="{{ '/2018-namhansanseong/' | relative_url }}"><span class="ry">2018</span><span class="rn">남한산성 스카이러닝</span><span class="rd">24km</span></a></li>
+      <li><a href="{{ '/2018-high1skyrunning/' | relative_url }}"><span class="ry">2018</span><span class="rn">하이원스카이러닝</span><span class="rd">42km</span></a></li>
+      <li><a href="{{ '/2017-dmztrailrun/' | relative_url }}"><span class="ry">2017</span><span class="rn">DMZ 트레일러닝대회</span><span class="rd" class="big">100km</span></a></li>
+      <li><a href="{{ '/2017-2017-korea50k/' | relative_url }}"><span class="ry">2017</span><span class="rn">KOREA 50K</span><span class="rd">58km</span></a></li>
+      <li><a href="{{ '/2017-busan100k/' | relative_url }}"><span class="ry">2017</span><span class="rn">부산100K</span><span class="rd">50km</span></a></li>
+      <li><a href="{{ '/2016-utmh36k/' | relative_url }}"><span class="ry">2016</span><span class="rn">UTMH 제주울트라트레일</span><span class="rd">36km</span></a></li>
+      <li><a href="{{ '/seoul-ultrarally-5th/' | relative_url }}"><span class="ry">2016</span><span class="rn">서울울트라랠리</span><span class="rd">31km</span></a></li>
+    </ul>
+    <h4 class="rh">마라톤 풀코스</h4>
+    <ul class="races">
+      <li><a href="{{ '/2019-gunsan/' | relative_url }}"><span class="ry">2019</span><span class="rn">군산 새만금 국제마라톤</span><span class="rd">42.195km</span></a></li>
+      <li><a href="{{ '/89donga-marathon/' | relative_url }}"><span class="ry">2019</span><span class="rn">서울국제마라톤</span><span class="rd">42.195km</span></a></li>
+      <li><a href="{{ '/2018-chooncheon/' | relative_url }}"><span class="ry">2018</span><span class="rn">춘천마라톤</span><span class="rd">42.195km</span></a></li>
+      <li><a href="{{ '/88donga-marathon/' | relative_url }}"><span class="ry">2017</span><span class="rn">서울국제마라톤</span><span class="rd">42.195km</span></a></li>
+    </ul>
+    <p class="rnote">블로그에 후기를 남긴 대회만 모았습니다. 제목을 누르면 후기로 갑니다.</p>
+
+<style>
+.runstat{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:22px}
+.runstat div{border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:var(--card)}
+.runstat b{display:block; font-size:28px; line-height:1.1; letter-spacing:-.5px; color:var(--accent)}
+.runstat b small{font-size:15px; margin-left:2px; font-weight:600}
+.runstat span{display:block; font-size:13.5px; color:var(--muted); word-break:keep-all; line-height:1.45}
+.rh{margin:0 0 6px; font-size:15px}
+.races{list-style:none; margin:0 0 20px; padding:0}
+.races a{display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:8px; padding:9px 2px; border-bottom:1px solid var(--line); text-decoration:none; color:var(--fg); font-size:15.5px}
+.races li:last-child a{border-bottom:0}
+.races a:hover .rn{color:var(--accent)}
+.ry{color:var(--muted); font-size:14px; padding-top:1px}
+.rn{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.rd{color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums; padding-top:1px}
+.rd.big{color:var(--accent); font-weight:700}
+.rnote{color:var(--muted); font-size:13.5px; margin:0 0 40px}
+.runstat{gap:8px}
+.runstat div{padding:12px 10px}
+.runstat b{font-size:23px}
+.runstat span{font-size:12px}
+</style>

@@ -1,0 +1,27 @@
+<!-- 프로필 "만든 것" 섹션 (2026-12-07 뺌). 다시 쓸 때 profile.html의 과거 경력 아래, nd.css에 아래 스타일을 넣으면 된다. -->
+    <div class="sec">만든 것</div>
+    <div class="work">
+      <div class="wh"><h3>글롯컷 <span>glotcut</span></h3><span class="wy">2026 · now100k studio</span></div>
+      <p>사진 배경을 지워 투명 PNG로 만들어 주는 무료 서비스입니다. 아내를 위해 만들기 시작해 웹·안드로이드·아이폰으로 냈습니다.</p>
+      <div class="wl">
+        <a href="https://glotcut.com" target="_blank" rel="noopener">웹</a>
+        <a href="https://play.google.com/store/apps/details?id=com.now100k.glotcut" target="_blank" rel="noopener">Google Play</a>
+        <a href="https://apps.apple.com/app/glotcut/id6816987734" target="_blank" rel="noopener">App Store</a>
+        <a class="story" href="{{ '/glotcut/' | relative_url }}">만든 이야기 →</a>
+      </div>
+    </div>
+
+<style>
+/* 프로필: 만든 것 */
+.work{border:1px solid var(--line); border-radius:14px; padding:18px 20px; background:var(--card)}
+.wh{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.wh h3{margin:0; font-size:18px; letter-spacing:-.3px}
+.wh h3 span{color:var(--muted); font-weight:500; font-size:15px; margin-left:4px}
+.wy{color:var(--muted); font-size:13.5px}
+.work p{margin:8px 0 14px; font-size:15.5px; line-height:1.75}
+.wl{display:flex; gap:8px; flex-wrap:wrap}
+.wl a{font-size:13.5px; color:var(--fg); text-decoration:none; border:1px solid var(--line); padding:5px 12px; border-radius:999px; background:var(--soft)}
+.wl a:hover{border-color:var(--muted)}
+.wl a.story{border-color:transparent; background:none; color:var(--accent); font-weight:600; padding-left:4px}
+.work{padding:16px}
+</style>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=Noto+Sans+KR:wght@400..800&display=swap" />
+<title>프로필 — Dongmin Kim (now100k studio)</title>
+<style>
+  :root{
+    --bg:#ffffff; --fg:#000000; --muted:#454b57; --line:#eceef1;
+    --card:#ffffff; --soft:#f6f7f9; --accent:#2f6f4f; --sep:#c3c8cf; --dot:#2f6f4f;
+  }
+  [data-theme="dark"]{
+    --bg:#0f1115; --fg:#f3f3f5; --muted:#b4bac4; --line:#23262d;
+    --card:#14171c; --soft:#161a20; --accent:#6fd3a0; --sep:#4a505a; --dot:#6fd3a0;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    background:var(--bg); color:var(--fg);
+    font-family:Inter,"Noto Sans KR",sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; transition:background .2s,color .2s;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:0 20px}
+
+  header{position:sticky; top:0; z-index:10; background:var(--bg); border-bottom:1px solid var(--line)}
+  .bar{max-width:760px; margin:0 auto; padding:14px 20px; display:flex; align-items:center; gap:16px}
+  .logo{font-weight:700; font-size:19px; letter-spacing:-.3px; text-decoration:none; color:var(--fg)}
+  .logo .mk{color:var(--accent)}
+  nav.menu{display:flex; align-items:center; gap:14px; margin-left:8px}
+  nav.menu a{color:var(--muted); text-decoration:none; font-size:15.5px}
+  nav.menu a:hover,nav.menu a.on{color:var(--fg)}
+  nav.menu a.on{font-weight:600}
+  nav.menu .sep{color:var(--sep); font-size:15px; user-select:none}
+  .toggle{border:1px solid var(--line); background:var(--card); color:var(--fg); width:36px; height:36px; border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; margin-left:auto}
+  .toggle svg{width:18px;height:18px}
+
+  .card{padding:34px 0 10px}
+  .lang{display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:3px; margin-bottom:18px}
+  .lang button{border:none; background:transparent; color:var(--muted); font-size:13.5px; padding:5px 12px; border-radius:999px; cursor:pointer}
+  .lang button.on{background:var(--fg); color:var(--bg)}
+  .me{display:flex; align-items:center; gap:16px; margin-bottom:16px}
+  .me img{width:84px; height:84px; border-radius:50%; object-fit:cover; border:1px solid var(--line)}
+  .me h1{font-size:27px; margin:0; letter-spacing:-.5px}
+  .me p{margin:2px 0 0; color:var(--muted); font-size:15.5px}
+  .hello{font-size:17px; line-height:1.85; margin:0 0 16px}
+  .links{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px}
+  .links a{display:inline-flex; align-items:center; gap:6px; font-size:14px; color:var(--fg); text-decoration:none; border:1px solid var(--line); padding:6px 12px; border-radius:999px; background:var(--card)}
+  .links a:hover{border-color:var(--muted)}
+  .links svg{width:15px; height:15px}
+  .yr{display:inline-block; vertical-align:4px; margin-left:6px; font-size:13px; font-weight:600; letter-spacing:0; color:var(--accent); border:1px solid currentColor; padding:2px 9px; border-radius:999px}
+  .yr b{font-weight:800}
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:8px}
+  .stat{background:var(--soft); border-radius:12px; padding:14px 12px}
+  .stat b{display:block; font-size:23px; letter-spacing:-.5px; margin-bottom:4px}
+  .stat span{display:block; color:var(--muted); font-size:13px; line-height:1.45; word-break:keep-all}
+
+  .sec{font-size:14px; font-weight:700; color:var(--muted); letter-spacing:.3px; margin:34px 0 14px; display:flex; align-items:center; gap:10px}
+  .sec:after{content:""; flex:1; height:1px; background:var(--line)}
+  .tl{list-style:none; margin:0; padding:0}
+  .item{display:grid; grid-template-columns:150px 22px minmax(0,1fr); }
+  .when{padding-top:1px; font-size:14px; color:var(--muted); text-align:right; padding-right:14px}
+  .when b{display:block; color:var(--fg); font-weight:600; font-size:14px}
+  .rail{position:relative}
+  .rail:before{content:""; position:absolute; left:10px; top:22px; bottom:0; width:2px; background:var(--line)}
+  .rail:after{content:""; position:absolute; left:5px; top:6px; width:8px; height:8px; border-radius:50%; border:2px solid var(--dot); background:var(--bg)}
+  .item.now .rail:after{background:var(--dot)}
+  .item:last-child .rail:before{display:none}
+  .what{padding:0 0 26px 8px}
+  .what h3{font-size:17.5px; margin:0; letter-spacing:-.2px; line-height:1.4}
+  .what .co{color:var(--muted); font-size:15px; margin:2px 0 8px}
+  .what ul{margin:6px 0 0; padding-left:18px; font-size:15.5px; line-height:1.75}
+  .what a{color:var(--accent)}
+
+  footer{border-top:1px solid var(--line); padding:22px 0; color:var(--muted); font-size:14px; margin-top:20px}
+
+  @media (min-width:1080px){
+    .bar{max-width:1080px}
+    .wrap{max-width:1080px; display:grid; grid-template-columns:320px minmax(0,1fr); column-gap:56px}
+    .card{position:sticky; top:64px; align-self:start}
+    .stats{grid-template-columns:1fr 1fr 1fr}
+    .timeline{padding-top:20px}
+    footer{grid-column:1 / -1}
+  }
+  @media (max-width:560px){
+    nav.menu{gap:10px; margin-left:4px}
+    .logo{font-size:18px}
+    .item{grid-template-columns:22px minmax(0,1fr)}
+    .when{grid-column:2; text-align:left; padding:0 0 4px 8px; order:-1}
+    .rail{grid-row:1 / span 2; grid-column:1}
+    .what{grid-column:2}
+    .when b{display:inline; margin-right:6px}
+    .stat b{font-size:20px}
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a class="logo" href="index.html">Dongmin Kim</a>
+      <nav class="menu">
+        <a href="index.html">전체글</a>
+        <span class="sep">|</span>
+        <a href="profile.html" class="on">프로필</a>
+      </nav>
+      <button class="toggle" id="tg" aria-label="테마 전환">
+        <svg id="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="lang"><button class="on">한국어</button><button>English</button></div>
+      <div class="me">
+        <img src="avatar.jpg" alt="김동민 프로필 사진" />
+        <div>
+          <h1>김동민 <span class="yr">개발 <b id="years">25년</b>차</span></h1>
+          <p>Software Engineer · 트레일러너</p>
+        </div>
+      </div>
+      <p class="hello">안녕하세요. 일상과 업무의 문제를 IT 기술로 해결하고, 더 나은 개발자가 되기 위해 꾸준히 고민하고 있습니다. 프로젝트와 수상 경력은 LinkedIn에 자세히 정리해 두었습니다.</p>
+      <div class="links">
+        <a href="https://linkedin.com/in/real21c/"><svg viewBox="0 0 16 16"><path fill="#0A66C2" d="M12.225 12.225h-1.778V9.44c0-.664-.012-1.519-.925-1.519-.926 0-1.068.724-1.068 1.47v2.834H6.676V6.498h1.707v.783h.024c.348-.594.996-.95 1.684-.925 1.802 0 2.135 1.185 2.135 2.728l-.001 3.14zM4.67 5.715a1.037 1.037 0 01-1.032-1.031c0-.566.466-1.032 1.032-1.032.566 0 1.031.466 1.032 1.032 0 .566-.466 1.032-1.032 1.032zm.889 6.51h-1.78V6.498h1.78v5.727zM13.11 2H2.885A.88.88 0 002 2.866v10.268a.88.88 0 00.885.866h10.226a.882.882 0 00.889-.866V2.865a.88.88 0 00-.889-.864z"/></svg>LinkedIn</a>
+        <a href="https://github.com/real21c"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      </div>
+    </section>
+
+    <section class="timeline">
+      <div class="sec">현재</div>
+      <ul class="tl">
+        <li class="item now">
+          <div class="when"><b>2020.12 ~ 현재</b><span class="calc"></span></div>
+          <div class="rail"></div>
+          <div class="what">
+            <h3>Software Engineer (Full-Stack)</h3>
+            <ul>
+              <li>XR 기반 3D 공간 디지털화 및 커스텀 뷰어 서비스 개발</li>
+              <li><a href="https://github.com/real21c/digital-signage-player-desktop">교육기관용 디지털 사이니지 콘텐츠 재생 엔진 및 관리 플랫폼 개발</a></li>
+              <li>온라인 증명서 발급 솔루션 개발</li>
+              <li>교육기관 학사 운영 관리 웹서비스 개발</li>
+            </ul>
+          </div>
+        </li>
+        <li class="item now">
+          <div class="when"><b>2020.12 ~ 현재</b><span class="calc"></span></div>
+          <div class="rail"></div>
+          <div class="what">
+            <h3>Mobile Developer (Android / iOS)</h3>
+            <ul><li>150여 개 이상 고객사 모바일 앱 End-to-End 개발 및 배포</li></ul>
+          </div>
+        </li>
+        <li class="item now">
+          <div class="when"><b>2020.12 ~ 현재</b><span class="calc"></span></div>
+          <div class="rail"></div>
+          <div class="what">
+            <h3>DevOps Engineer</h3>
+            <ul><li>시스템 이상 탐지 모니터링 솔루션 개발 (사내 적용)</li></ul>
+          </div>
+        </li>
+      </ul>
+
+      <div class="sec">과거</div>
+      <ul class="tl">
+        <li class="item">
+          <div class="when"><b>2019.02 ~ 2020.12</b>1년 11개월</div>
+          <div class="rail"></div>
+          <div class="what">
+            <h3>Founder / CTO</h3>
+            <p class="co">언성데이터</p>
+            <ul>
+              <li>K-Startup 중소벤처기업부 지원사업 선정</li>
+              <li>헬스케어 솔루션 기획 및 Web/Android 서비스 개발·출시</li>
+            </ul>
+          </div>
+        </li>
+        <li class="item">
+          <div class="when"><b>2013.03 ~ 2019.01</b>6년</div>
+          <div class="rail"></div>
+          <div class="what">
+            <h3>Software Engineer</h3>
+            <p class="co">Webchon</p>
+            <ul>
+              <li>매장 음악 편성 및 실시간 스트리밍 웹서비스 개발</li>
+              <li>익명 공익제보 및 청탁금지법 위반 신고 솔루션 개발</li>
+              <li>고위공직자 부패 위험성 진단 설문 솔루션 개발</li>
+            </ul>
+          </div>
+        </li>
+        <li class="item">
+          <div class="when"><b>2011.03 ~ 2012.12</b>1년 10개월</div>
+          <div class="rail"></div>
+          <div class="what">
+            <h3>Web Developer</h3>
+            <p class="co">Cansplex</p>
+            <ul><li>병원/의원 홈페이지 솔루션 개발</li></ul>
+          </div>
+        </li>
+        <li class="item">
+          <div class="when"><b>2010.06 ~ 2011.03</b>11개월</div>
+          <div class="rail"></div>
+          <div class="what">
+            <h3>Web Developer</h3>
+            <p class="co">프리챌</p>
+            <ul>
+              <li>프리챌 뉴스 포털 사이트 개발</li>
+              <li>프리챌 모바일 서비스 통신사 연동·개발 (KTF Freezone)</li>
+              <li>트위터 실시간 노출 서비스 TweetShow 개발</li>
+            </ul>
+          </div>
+        </li>
+        <li class="item">
+          <div class="when"><b>2009.02 ~ 2010.04</b>1년 3개월</div>
+          <div class="rail"></div>
+          <div class="what">
+            <h3>Web Application Developer</h3>
+            <p class="co">Webchon</p>
+            <ul><li>멀티 테넌트 구조의 홈페이지 빌더 · 백오피스 개발</li></ul>
+          </div>
+        </li>
+        <li class="item">
+          <div class="when"><b>2007.02 ~ 2009.02</b>2년 1개월</div>
+          <div class="rail"></div>
+          <div class="what">
+            <h3>Web Developer</h3>
+            <p class="co">SM온라인</p>
+            <ul>
+              <li>SM엔터테인먼트 스타 커뮤니티 포털 개발</li>
+              <li>엠엔캐스트 동영상 스트리밍 인코딩 프로세서 마이그레이션 (VP6 → H.264)</li>
+              <li>동창 찾기 서비스 '다모임' 개발 참여</li>
+            </ul>
+          </div>
+        </li>
+        <li class="item">
+          <div class="when"><b>2001.04 ~ 2007.02</b>5년 11개월</div>
+          <div class="rail"></div>
+          <div class="what">
+            <h3>Web Application Developer</h3>
+            <p class="co">(주)도움</p>
+            <ul>
+              <li>전자결재 웹 서비스 및 사내 커뮤니티 설계·개발</li>
+              <li>제조업 ERP 기반 자원 통합 관리 시스템 기획·설계·개발·운영 전 과정 담당</li>
+              <li>지식 공유 시스템 및 워크플로우 엔진 설계·개발</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <footer>© 2026 Dongmin Kim · now100k studio · GitHub · LinkedIn</footer>
+  </div>
+
+  <script>
+    var tg=document.getElementById('tg'), ic=document.getElementById('ic'), root=document.documentElement;
+    var sun='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+    var moon='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+    tg.onclick=function(){
+      var d=root.getAttribute('data-theme')==='dark';
+      root.setAttribute('data-theme', d?'light':'dark');
+      ic.innerHTML = d?sun:moon;
+    };
+    function since(y,m){
+      var n=new Date(), t=(n.getFullYear()-y)*12+(n.getMonth()+1-m)+1;
+      var yy=Math.floor(t/12), mm=t%12, s=[];
+      if(yy) s.push(yy+'년'); if(mm) s.push(mm+'개월'); return s.join(' ');
+    }
+    document.querySelectorAll('.calc').forEach(function(el){ el.textContent=since(2020,12); });
+    document.getElementById('years').textContent=(new Date().getFullYear()-2001)+'년';
+  </script>
+</body>
+</html>
