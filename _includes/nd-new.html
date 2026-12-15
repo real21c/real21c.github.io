@@ -1,0 +1,1 @@
+{% assign np = site.tags[include.t] | sort: "date" | last %}{% if np %} data-new="{{ np.date | date: "%s" }}"{% endif %}

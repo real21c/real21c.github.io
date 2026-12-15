@@ -98,6 +98,7 @@ mark{background:#fde68a; color:inherit; border-radius:3px; padding:0 1px}
 .cats li a span{color:var(--muted); font-size:14px}
 .cats li a:hover{color:var(--accent)}
 .cats .nm{font-style:normal; display:inline-flex; align-items:center; gap:8px}
+.new{display:inline-grid; place-items:center; width:15px; height:15px; border-radius:50%; background:#f04452; color:#fff; font-size:9.5px; font-weight:800; line-height:1; margin-left:-2px}
 .cats .nm .ico{color:var(--muted)}
 
 /* 하단 */
