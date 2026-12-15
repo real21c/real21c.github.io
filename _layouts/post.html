@@ -9,7 +9,7 @@ layout: nd
     <div class="head">
       {% if ck == 'dev' %}<a class="ptopic" href="{{ '/dev/' | relative_url }}">{{ cl }}</a>{% elsif ck == 'life' %}<a class="ptopic" href="{{ '/day/' | relative_url }}">{{ cl }}</a>{% elsif ck == 'trail' %}<a class="ptopic" href="{{ '/trail/' | relative_url }}">{{ cl }}</a>{% else %}<span class="ptopic">{{ cl }}</span>{% endif %}
       <h1>{{ page.title }}</h1>
-      <div class="meta">{{ page.date | date: "%Y-%m-%d" }} · {{ mins }}분 읽기</div>
+      <div class="meta">{% include nd-date.html d=page.date %} · {{ mins }}분 읽기</div>
     </div>
 
     <article class="art" id="art">
