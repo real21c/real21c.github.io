@@ -4,7 +4,7 @@ title: 📕 트레일 러닝 교과서
 date: 2019-07-01 16:43:53 +0900
 description: 트레일 러닝 교과서 # Add post description (optional)
 fig-caption: # Add figcaption (optional)
-tags: [리뷰]
+tags: [트레일러닝]
 ---
 ![트레일 러닝 교과서](http://image.kyobobook.co.kr/images/book/xlarge/762/x9788964943762.jpg)
 ## 감상평 
