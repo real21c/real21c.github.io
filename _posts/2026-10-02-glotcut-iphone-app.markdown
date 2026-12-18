@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 📱 아이폰 배경 제거 앱, 글롯컷(glotcut) 앱스토어 출시
+title: "아이폰 배경 제거 앱, 글롯컷(glotcut) 앱스토어 출시"
 date: 2026-10-02 12:30:00 +0900
 description: 설치하면 바로 쓰는 아이폰·아이패드 배경 제거(누끼) 앱, 글롯컷(glotcut) 앱스토어 출시 이야기 # Add post description (optional)
 fig-caption: # Add figcaption (optional)
