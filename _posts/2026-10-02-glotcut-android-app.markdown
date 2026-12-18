@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 🤖 안드로이드 배경 제거 앱, 글롯컷(glotcut) 구글 플레이 출시
+title: "안드로이드 배경 제거 앱, 글롯컷(glotcut) 구글 플레이 출시"
 date: 2026-10-02 12:40:00 +0900
 description: 갤럭시에서 설치하면 바로 쓰는 배경 제거(누끼) 앱, 글롯컷(glotcut) 구글 플레이 출시 이야기 # Add post description (optional)
 fig-caption: # Add figcaption (optional)
