@@ -1,6 +1,6 @@
 ---
 layout: post
-title: 🖼️ 아내를 위해 만든 무료 배경 제거 사이트, 글롯컷(glotcut)
+title: "아내를 위해 만든 무료 배경 제거 사이트, 글롯컷(glotcut)"
 date: 2026-09-26 21:30:00 +0900
 description: 사진을 올리면 배경만 지워 투명 PNG로 내려받는 무료 누끼 사이트, 글롯컷(glotcut) 소개 # Add post description (optional)
 fig-caption: # Add figcaption (optional)
