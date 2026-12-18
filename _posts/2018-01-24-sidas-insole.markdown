@@ -5,7 +5,7 @@ date: 2018-01-24 04:11:20 +0900
 description: 내 발에 맞는 맞춤깔창제작 # Add post description (optional)
 img: report/sidas-insole-2.jpg # Add image post (optional)
 fig-caption: # Add figcaption (optional)
-tags: [리뷰]
+tags: [트레일러닝]
 ---
 ## 필요성
 
