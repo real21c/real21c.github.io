@@ -4,7 +4,7 @@ title: 📕 코딩 호러의 이펙티브 프로그래밍
 date: 2017-02-22 01:11:11 +0900
 description: 코딩 호러의 이펙티브 프로그래밍 # Add post description (optional)
 fig-caption: # Add figcaption (optional)
-tags: [리뷰]
+tags: [개발]
 ---
 ![코딩 호러의 이펙티브 프로그래밍](http://image.kyobobook.co.kr/images/book/xlarge/179/x9788998139179.jpg)
 ## 감상평 
