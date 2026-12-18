@@ -175,8 +175,8 @@ article.art .rouge-table .gutter{color:var(--muted); padding-right:14px; user-se
 .me{display:flex; align-items:center; gap:16px; margin-bottom:16px}
 .me img{width:84px; height:84px; border-radius:50%; object-fit:cover; border:1px solid var(--line)}
 .me h1{font-size:27px; margin:0; letter-spacing:-.5px}
-.me p{margin:2px 0 0; color:var(--muted); font-size:15.5px}
-.hello{font-size:17px; line-height:1.85; margin:0 0 16px}
+.me p{margin:2px 0 0; color:var(--muted); font-size:15.5px; word-break:keep-all}
+.hello{font-size:17px; line-height:1.85; margin:0 0 16px; word-break:keep-all}
 .plinks{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:22px}
 .plinks a{display:inline-flex; align-items:center; gap:6px; font-size:14px; color:var(--fg); text-decoration:none; border:1px solid var(--line); padding:6px 12px; border-radius:999px; background:var(--card)}
 .plinks a:hover{border-color:var(--muted)}
