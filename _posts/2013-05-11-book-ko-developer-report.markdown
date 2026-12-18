@@ -4,7 +4,7 @@ title: 📕 대한민국 개발자 희망보고서
 date: 2013-05-11 02:13:13 +0900
 description: 대한민국 개발자 희망보고서 # Add post description (optional)
 fig-caption: # Add figcaption (optional)
-tags: [개발]
+tags: [개발일지]
 ---
 
 ![대한민국 개발자 희망보고서](https://image.yes24.com/goods/2374638/XL)

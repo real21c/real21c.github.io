@@ -5,7 +5,7 @@ date: 2013-06-14 23:58:21 +0900
 description: 넥서스원 자가수리 (분해와 조립) # Add post description (optional)
 img: /report/repair-nexus-one-1.jpg # Add image post (optional)
 fig-caption: # Add figcaption (optional)
-tags: [개발]
+tags: [개발일지]
 ---
 
 ## 넥서스원 자가수리
