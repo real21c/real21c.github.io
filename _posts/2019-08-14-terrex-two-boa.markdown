@@ -5,7 +5,7 @@ date: 2019-08-20 03:23:11 +0900
 description: 아디다스 테렉스TWO BOA 사용기 # Add post description (optional)
 img: report/adidas-terrex-two-boa-3.jpg # Add image post (optional)
 fig-caption: # Add figcaption (optional)
-tags: [리뷰]
+tags: [트레일러닝]
 ---
 > 예전에 **BOA** 다이얼이 적용된 아이더 등산화를 테스트하면서, 트레일러닝화로도 나오면 참 좋겠다는 바램을 했는데, 이번에 좋은 기회가 생겨서 **BOA** 다이얼이 적용된 아디다스 테렉스 트레일러닝화를 신을 수 있게되었다.  개인적인 느낌과 사용기는 BOA위주로 정리하고자 작성되었으며, 사양(SPEC) 리뷰는 해외사이트를 참고하면 좋겠습니다^^
 
