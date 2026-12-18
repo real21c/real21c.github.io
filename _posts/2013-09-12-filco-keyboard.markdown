@@ -5,7 +5,7 @@ date: 2013-09-12 13:33:27 +0900
 description: 기계식 키보드 입문 # Add post description (optional)
 img: /report/filco-keyboard-1.jpg # Add image post (optional)
 fig-caption: # Add figcaption (optional)
-tags: [리뷰]
+tags: [개발]
 ---
 
 ## 기계식 키보드의 필요성
