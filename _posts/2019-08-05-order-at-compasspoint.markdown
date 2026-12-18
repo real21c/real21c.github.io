@@ -5,7 +5,7 @@ date: 2019-08-11 03:13:01 +0900
 description: 영국에서 해외직구 과정 공유 (Compass Point) # Add post description (optional)
 img: report/order-at-compasspoint2.jpg # Add image post (optional)
 fig-caption: # Add figcaption (optional)
-tags: [리뷰]
+tags: [일상]
 ---
 
 ## Compass Point 직구
