@@ -4,7 +4,7 @@ title: 📕 소프트웨어 누가 이렇게 개떡 같이 만든거야
 date: 2014-01-13 12:33:13 +0900
 description: 소프트웨어 누가 이렇게 개떡 같이 만든거야 # Add post description (optional)
 fig-caption: # Add figcaption (optional)
-tags: [리뷰]
+tags: [개발]
 ---
 ![소프트웨어 누가 이렇게 개떡 같이 만든거야](http://image.kyobobook.co.kr/images/book/xlarge/395/x9788991268395.jpg)
 
