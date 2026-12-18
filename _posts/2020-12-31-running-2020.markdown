@@ -5,7 +5,7 @@ date: 2020-12-31 23:59:01 +0900
 description: 2020년 월별 운동일지 # Add post description (optional)
 img: report/running-2020-jun-3.jpg # Add image post (optional)
 fig-caption: # Add figcaption (optional)
-tags: [결산]
+tags: [트레일러닝]
 ---
 ## 2020년 달리기 누적현황
 
