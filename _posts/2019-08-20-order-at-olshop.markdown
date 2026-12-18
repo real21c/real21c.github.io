@@ -5,7 +5,7 @@ date: 2019-08-20 19:13:01 +0900
 description: 오스트리아에서 해외직구 과정 공유 (성공) # Add post description (optional)
 img: report/olshop3.jpg # Add image post (optional)
 fig-caption: # Add figcaption (optional)
-tags: [리뷰]
+tags: [일상]
 ---
 
 > 오스트리아에 위치하는 [OL-SHOP](https://ol-shop.at) 라는 곳에서 직구를 하게되었다. 우리가 일반적으로 온라인 주문하는 프로세스와 조금 특이한 부분이 있어서 과정을 공유하고자 하니, 혹시 주문하고자 한다면 참고하기 바람.
