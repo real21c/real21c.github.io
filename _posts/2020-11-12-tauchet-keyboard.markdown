@@ -5,7 +5,7 @@ date: 2020-11-12 23:21:38 +0900
 description: 토체티 적축 키보드 # Add post description (optional)
 img: /report/tauchet-2.jpg # Add image post (optional)
 fig-caption: # Add figcaption (optional)
-tags: [리뷰]
+tags: [개발]
 ---
 
 ## 토체티 기계식 키보드 후기
