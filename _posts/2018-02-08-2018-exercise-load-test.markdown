@@ -5,7 +5,7 @@ date: 2018-02-08 11:22:31 +0900
 description: 운동부하검사 # Add post description (optional)
 img: report/2018-exercise-load-test-1.jpg # Add image post (optional)
 fig-caption: # Add figcaption (optional)
-tags: [VO2MAX, 운동부하검사, 인천동부보건소]
+tags: [트레일러닝]
 ---
 
 
