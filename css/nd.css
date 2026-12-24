@@ -112,6 +112,7 @@ footer.foot a:hover{color:var(--fg)}
 .back{display:inline-block; margin:28px 0 0; color:var(--muted); text-decoration:none; font-size:14.5px}
 .back:hover{color:var(--fg)}
 .head{padding:14px 0 22px}
+.postv .head{padding-top:32px}
 .ptopic{display:inline-block; background:var(--soft); border:1px solid var(--line); color:var(--fg); font-size:13px; font-weight:600; padding:4px 11px; border-radius:999px; margin-bottom:12px; text-decoration:none}
 .head h1{font-size:31px; line-height:1.3; letter-spacing:-.6px; margin:0 0 12px; word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance}
 .head h1:has(.who){text-wrap:wrap}
@@ -151,6 +152,8 @@ article.art .rouge-table .gutter{color:var(--muted); padding-right:14px; user-se
 .nextprev .r{text-align:right; grid-column:2}
 .comments{margin:10px 0 50px; border:1px solid var(--line); border-radius:14px; padding:22px; background:var(--card)}
 .comments h3{margin:0 0 10px; font-size:17px}
+.tcat{display:block; color:var(--fg); font-size:15.5px; font-weight:600; text-decoration:none}
+.tocin{border-top:1px solid var(--line); margin-top:14px; padding-top:14px}
 .toc{list-style:none; margin:0; padding:0; max-height:70vh; overflow:auto}
 .toc a{display:block; padding:6px 0 6px 12px; border-left:2px solid var(--line); color:var(--muted); text-decoration:none; font-size:14.5px; line-height:1.45}
 .toc a.sub{padding-left:24px; font-size:14px}
@@ -210,7 +213,8 @@ article.art .rouge-table .gutter{color:var(--muted); padding-right:14px; user-se
   .wrap.home > main{grid-column:2; grid-row:1}
   .wrap.home > .side{display:block; padding-top:34px; grid-column:1; grid-row:1}
   .wrap.postv{grid-template-columns:minmax(0,1fr) 240px; column-gap:56px}
-  .wrap.postv > .side{display:block; padding-top:110px}
+  .wrap.postv > .side{display:block; padding-top:36px}
+  .postv .ptopic{display:none}
   .side .stick{position:sticky; top:84px}
   .wrap.prof{grid-template-columns:290px minmax(0,1fr); column-gap:44px}
   .wrap.prof .pcard{position:sticky; top:64px; align-self:start}
