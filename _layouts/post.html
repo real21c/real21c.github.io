@@ -16,13 +16,9 @@ layout: nd
       {{ content }}
     </article>
 
-    {% if page.tags.size > 0 %}
-    <div class="ptags">{% for tag in page.tags %}<a href="{{ '/' | relative_url }}?q={{ tag | url_encode }}">#{{ tag }}</a>{% endfor %}</div>
-    {% endif %}
-
     <nav class="nextprev">
       {% if page.previous.url %}<a href="{{ page.previous.url | relative_url }}"><small>← 이전 글</small><span>{{ page.previous.title }}</span></a>{% endif %}
-      {% if page.next.url %}<a class="r" href="{{ page.next.url | relative_url }}"><small>다음 글 →</small><span>{{ page.next.title }}</span></a>{% endif %}
+      {% if page.next.url %}<a href="{{ page.next.url | relative_url }}"><small>다음 글 →</small><span>{{ page.next.title }}</span></a>{% endif %}
     </nav>
 
     {% if site.disqus_username %}
