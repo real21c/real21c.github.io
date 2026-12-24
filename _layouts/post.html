@@ -8,7 +8,7 @@ layout: nd
     <div class="head">
       {% if ck == 'dev' %}<a class="ptopic" href="{{ '/dev/' | relative_url }}">{{ cl }}</a>{% elsif ck == 'life' %}<a class="ptopic" href="{{ '/day/' | relative_url }}">{{ cl }}</a>{% elsif ck == 'trail' %}<a class="ptopic" href="{{ '/trail/' | relative_url }}">{{ cl }}</a>{% else %}<span class="ptopic">{{ cl }}</span>{% endif %}
       {% assign tp = page.title | replace: '(보호자시점)', '(보호자 시점)' | split: '(보호자 시점)' %}
-      <h1>{% if page.title contains '(보호자' and tp.size == 1 %}{{ tp[0] | strip }} <span class="who">보호자 시점</span>{% else %}{{ page.title }}{% endif %}</h1>
+      <h1>{% if page.title contains '(보호자' and tp.size == 1 %}{{ tp[0] | strip }} <span class="who">(보호자 시점)</span>{% else %}{{ page.title }}{% endif %}</h1>
       <div class="meta">{% include nd-date.html d=page.date %}</div>
     </div>
 
