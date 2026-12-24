@@ -17,8 +17,8 @@ layout: nd
     </article>
 
     <nav class="nextprev">
-      {% if page.previous.url %}<a href="{{ page.previous.url | relative_url }}"><small>← 이전 글</small><span>{{ page.previous.title }}</span></a>{% endif %}
-      {% if page.next.url %}<a href="{{ page.next.url | relative_url }}"><small>다음 글 →</small><span>{{ page.next.title }}</span></a>{% endif %}
+      {% if page.previous.url %}<a href="{{ page.previous.url | relative_url }}"><small>이전 글</small><span>{{ page.previous.title }}</span></a>{% endif %}
+      {% if page.next.url %}<a href="{{ page.next.url | relative_url }}"><small>다음 글</small><span>{{ page.next.title }}</span></a>{% endif %}
     </nav>
 
     {% if site.disqus_username %}

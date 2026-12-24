@@ -141,11 +141,10 @@ article.art .highlight pre{margin:0}
 article.art .rouge-table{border:none; margin:0; display:table}
 article.art .rouge-table td{border:none; padding:0}
 article.art .rouge-table .gutter{color:var(--muted); padding-right:14px; user-select:none}
-.nextprev{display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin:34px 0 28px; padding-top:20px; border-top:1px solid var(--line)}
-.nextprev a{min-width:0; border:1px solid var(--line); border-radius:12px; padding:14px 16px; text-decoration:none; color:var(--fg); background:var(--card)}
-.nextprev a:hover{border-color:var(--muted)}
-.nextprev small{display:block; color:var(--muted); font-size:13px; margin-bottom:4px}
-.nextprev span{display:block; font-size:15.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.nextprev{margin:34px 0 28px; padding-top:16px; border-top:1px solid var(--line)}
+.nextprev a{display:flex; gap:16px; align-items:baseline; padding:7px 0; text-decoration:none; color:var(--fg)}
+.nextprev small{flex:none; color:var(--muted); font-size:14px}
+.nextprev span{min-width:0; font-size:15.5px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .comments{margin:10px 0 50px; border:1px solid var(--line); border-radius:14px; padding:22px; background:var(--card)}
 .comments h3{margin:0 0 10px; font-size:17px}
 .tcat{display:block; color:var(--fg); font-size:15.5px; font-weight:600; text-decoration:none}
